@@ -16,7 +16,6 @@ import {
   CheckCircle2,
   Download,
   Layers,
-  MapPin,
   ShieldCheck,
   Sparkles,
   Terminal,
@@ -37,6 +36,7 @@ import { ContactSectionComponent } from '../../shared/components/contact-section
 import { SectionHeaderComponent } from '../../shared/components/section-header/section-header.component';
 import { TechMarqueeComponent } from '../../shared/components/tech-marquee/tech-marquee.component';
 import { AnimatedCounterDirective } from '../../shared/directives/animated-counter.directive';
+import { AppleScrollFadeDirective } from '../../shared/directives/apple-scroll-fade.directive';
 import { RevealOnScrollDirective } from '../../shared/directives/reveal-on-scroll.directive';
 import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.directive';
 
@@ -54,39 +54,45 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
     SpotlightCardDirective,
     AnimatedCounterDirective,
     RevealOnScrollDirective,
+    AppleScrollFadeDirective,
   ],
   template: `
-    <!-- HERO -->
-    <section #heroSection class="relative pt-28 sm:pt-34 pb-16 sm:pb-24 overflow-hidden">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-        <!-- Left column -->
+    <!-- HERO: BENJAMIN PROTAGONIST -->
+    <section
+      #heroSection
+      appAppleScrollFade
+      class="relative min-h-[calc(100vh-4rem)] flex items-center pt-24 pb-16 overflow-hidden"
+    >
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+        <!-- Left column (7 cols) -->
         <div class="lg:col-span-7 space-y-6">
-          <div class="hero-stagger flex flex-wrap items-center gap-2.5">
-            <span class="font-mono text-xs tracking-wider uppercase text-[var(--brand)] font-semibold">
-              {{ identity.kicker }}
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              {{ i18n.ui().hero.statusBadge }}
-            </span>
+          <!-- Micro status line -->
+          <div class="hero-stagger flex items-center gap-2.5 font-mono text-xs text-[var(--text-muted)]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--brand)] shrink-0"></span>
+            <span>{{ i18n.ui().hero.statusBadge }}</span>
           </div>
 
-          <h1 class="hero-stagger font-[var(--font-display)] text-3xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-[var(--text-primary)] leading-[1.1]">
-            {{ i18n.t(identity.valueProposition) }}
+          <!-- Protagonist H1 -->
+          <h1 class="hero-stagger font-[var(--font-display)] text-5xl sm:text-7xl lg:text-[5.25rem] font-semibold tracking-[-0.04em] leading-[0.95] text-[var(--text-primary)]">
+            Benjamin<br />
+            <span class="text-[var(--text-secondary)]">Polzoni</span>
           </h1>
 
-          <p class="hero-stagger font-mono text-xs sm:text-sm text-[var(--tech-sky)] font-medium">
-            {{ i18n.t(identity.headline) }}
-          </p>
+          <!-- Single-line role & pitch -->
+          <div class="hero-stagger space-y-2.5 max-w-2xl">
+            <p class="font-mono text-xs sm:text-sm text-[var(--text-secondary)] tracking-tight">
+              {{ i18n.ui().hero.subtitleLine }}
+            </p>
+            <p class="text-lg sm:text-xl text-[var(--text-primary)] font-normal leading-snug">
+              {{ i18n.t(identity.valueProposition) }}
+            </p>
+          </div>
 
-          <p class="hero-stagger text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl">
-            {{ i18n.t(identity.bio) }}
-          </p>
-
-          <div class="hero-stagger flex flex-wrap items-center gap-3 pt-1">
+          <!-- Square architectural buttons -->
+          <div class="hero-stagger flex flex-wrap items-center gap-3 pt-2">
             <a
               routerLink="/proyectos"
-              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white transition-colors shadow-md"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-[4px] text-sm font-semibold bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white transition-colors"
             >
               <span>{{ i18n.ui().hero.viewProjects }}</span>
               <lucide-icon [img]="ArrowRightIcon" [size]="16" />
@@ -94,7 +100,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
 
             <a
               routerLink="/softzoni"
-              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--brand)] hover:text-[var(--brand)] transition-colors"
+              class="liquid-glass inline-flex items-center gap-2 px-5 py-3 rounded-[4px] text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--brand)] transition-colors"
             >
               <span>{{ i18n.ui().hero.exploreSoftzoni }}</span>
             </a>
@@ -102,7 +108,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
             <a
               [href]="cvHref()"
               [attr.download]="cvFileName()"
-              class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-mono font-semibold border border-[var(--border-subtle)] bg-[var(--surface-glass)] text-[var(--text-primary)] hover:border-[var(--tech-sky)] hover:text-[var(--tech-sky)] transition-colors"
+              class="liquid-glass inline-flex items-center gap-2 px-4 py-3 rounded-[4px] text-sm font-mono font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
             >
               <lucide-icon [img]="DownloadIcon" [size]="15" />
               <span>{{ i18n.ui().hero.downloadCv }}</span>
@@ -117,64 +123,73 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
               <lucide-icon [img]="ArrowUpRightIcon" [size]="15" />
             </button>
           </div>
+
+          <!-- Minimalist bottom social proof strip -->
+          <div class="hero-stagger pt-6 mt-4 border-t border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                La Pelu! · Prod
+              </p>
+              <p class="mt-0.5 text-sm font-semibold text-[var(--text-primary)]">
+                Walter Luque Estilistas
+              </p>
+            </div>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                Aula Quest · UTN
+              </p>
+              <p class="mt-0.5 text-sm font-semibold text-[var(--text-primary)]">
+                90 PRs · 151 Reviews
+              </p>
+            </div>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                GitHub · 12m
+              </p>
+              <p class="mt-0.5 text-sm font-semibold text-[var(--text-primary)]">
+                {{ i18n.lang() === 'es' ? '~2.312 contribuciones' : '~2,312 contributions' }}
+              </p>
+            </div>
+          </div>
         </div>
 
-        <!-- Right column: Portrait + SoftZoni anchor card -->
+        <!-- Right column (5 cols): Large Editorial Liquid Glass Portrait -->
         <div class="lg:col-span-5 hero-stagger">
-          <div appSpotlightCard class="surface-card rounded-3xl p-6 shadow-xl space-y-5">
-            <div class="flex items-center gap-4">
-              <img
-                [src]="identity.images.profile"
-                alt="Benjamin Polzoni"
-                width="88"
-                height="88"
-                class="w-20 h-20 sm:w-22 sm:h-22 rounded-2xl object-cover border border-[var(--border-strong)] shadow-sm shrink-0"
-              />
-              <div class="min-w-0">
-                <h2 class="font-[var(--font-display)] text-xl font-bold text-[var(--text-primary)] truncate">
-                  {{ identity.name }}
-                </h2>
-                <p class="mt-0.5 inline-flex items-center gap-1.5 text-xs font-mono text-[var(--text-secondary)]">
-                  <lucide-icon [img]="MapPinIcon" [size]="13" />
-                  <span>{{ i18n.t(identity.location) }}</span>
-                </p>
-                <div class="mt-2 flex items-center gap-2">
-                  <img
-                    [src]="identity.images.softzoniLogo"
-                    alt="SoftZoni"
-                    width="22"
-                    height="22"
-                    class="w-5 h-5 rounded-full object-cover border border-[var(--border-subtle)]"
-                  />
-                  <span class="font-mono text-xs text-[var(--brand)] font-semibold">
-                    SoftZoni · La Pelu!
-                  </span>
-                </div>
-              </div>
-            </div>
+          <div
+            appSpotlightCard
+            class="liquid-glass aspect-[4/5] max-w-[380px] lg:max-w-[420px] mx-auto lg:ml-auto lg:mr-0 w-full rounded-[6px] overflow-hidden relative"
+          >
+            <img
+              [src]="identity.images.profile"
+              alt="Benjamin Polzoni"
+              width="420"
+              height="525"
+              class="w-full h-full object-cover object-top"
+            />
 
-            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-[var(--border-subtle)]">
-              <div class="rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border-subtle)] p-3.5">
-                <p class="font-mono text-[11px] uppercase text-[var(--text-muted)]">La Pelu! Prod</p>
-                <p class="mt-1 font-[var(--font-display)] text-lg font-bold text-[var(--text-primary)]">
-                  Walter Luque
-                </p>
-                <p class="text-[11px] text-[var(--text-secondary)]">Estilistas · Córdoba</p>
-              </div>
-              <div class="rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border-subtle)] p-3.5">
-                <p class="font-mono text-[11px] uppercase text-[var(--text-muted)]">Core Stack</p>
-                <p class="mt-1 font-[var(--font-display)] text-lg font-bold text-[var(--text-primary)]">
-                  Java 21 · Spring
-                </p>
-                <p class="text-[11px] text-[var(--text-secondary)]">PostgreSQL · Kafka · Angular</p>
-              </div>
-            </div>
+            <!-- Subtle bottom dark gradient over lower 22% -->
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-[26%] bg-gradient-to-t from-black/75 via-black/35 to-transparent"
+            ></div>
 
-            <div class="rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border-subtle)] p-3.5 text-xs text-[var(--text-secondary)] leading-relaxed">
-              <span class="font-mono font-semibold text-[var(--text-primary)] block mb-1">
-                {{ i18n.ui().hero.availabilityLabel }}
+            <!-- Compact Liquid Glass plate -->
+            <div class="liquid-glass absolute inset-x-3 bottom-3 rounded-[4px] p-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img
+                  [src]="identity.images.softzoniLogo"
+                  alt="SoftZoni SZ"
+                  width="28"
+                  height="28"
+                  class="w-7 h-7 rounded-[3px] object-cover border border-white/25 shrink-0"
+                />
+                <span class="font-mono text-xs font-semibold text-[var(--text-primary)] truncate">
+                  SoftZoni · Founder
+                </span>
+              </div>
+              <span class="font-mono text-[11px] text-[var(--text-secondary)] shrink-0">
+                Java 21 · Angular
               </span>
-              {{ i18n.t(identity.availability) }}
             </div>
           </div>
         </div>
@@ -185,7 +200,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
     <app-tech-marquee />
 
     <!-- KPIS BENTO GRID -->
-    <section class="py-16 sm:py-20">
+    <section appAppleScrollFade class="py-16 sm:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <app-section-header
           [kicker]="i18n.ui().home.kpisKicker"
@@ -198,10 +213,10 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
               appSpotlightCard
               appRevealOnScroll
               [delay]="idx * 0.07"
-              class="surface-card rounded-2xl p-6 flex flex-col justify-between gap-3"
+              class="liquid-glass rounded-[6px] p-6 flex flex-col justify-between gap-3"
             >
               <span
-                class="font-[var(--font-display)] text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]"
+                class="font-[var(--font-display)] text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text-primary)]"
                 [appAnimatedCounter]="kpi.value"
                 [prefix]="kpi.prefix ?? ''"
                 [suffix]="kpi.suffix ?? ''"
@@ -220,8 +235,8 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
       </div>
     </section>
 
-    <!-- INTERACTIVE ARCHITECTURE GRAPH -->
-    <section class="py-12 sm:py-16">
+    <!-- INTERACTIVE 3-TAB ENGINEERING BLUEPRINT -->
+    <section appAppleScrollFade class="py-12 sm:py-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <app-section-header
           [kicker]="i18n.ui().home.graphKicker"
@@ -233,8 +248,8 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
           @defer (on viewport) {
             <app-architecture-graph />
           } @placeholder {
-            <div class="surface-card rounded-2xl p-10 text-center font-mono text-xs text-[var(--text-muted)]">
-              Loading architecture graph...
+            <div class="liquid-glass rounded-[6px] p-10 text-center font-mono text-xs text-[var(--text-muted)]">
+              Loading engineering blueprint...
             </div>
           }
         </div>
@@ -242,7 +257,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
     </section>
 
     <!-- FLAGSHIP EXPERIENCES / PROJECTS -->
-    <section class="py-16 sm:py-20">
+    <section appAppleScrollFade class="py-16 sm:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <app-section-header
@@ -253,7 +268,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
 
           <a
             routerLink="/proyectos"
-            class="inline-flex items-center gap-2 self-start px-4 py-2.5 rounded-xl text-xs font-mono font-semibold border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--brand)] hover:text-[var(--brand)] transition-colors shrink-0"
+            class="liquid-glass inline-flex items-center gap-2 self-start px-4 py-2.5 rounded-[4px] text-xs font-mono font-semibold text-[var(--text-primary)] hover:border-[var(--brand)] hover:text-[var(--brand)] transition-colors shrink-0"
           >
             <span>{{ i18n.ui().home.allProjectsCta }}</span>
             <lucide-icon [img]="ArrowRightIcon" [size]="14" />
@@ -263,21 +278,21 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
         <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
           @for (exp of experiences; track exp.id; let idx = $index) {
             <app-border-beam appRevealOnScroll [delay]="idx * 0.1">
-              <article appSpotlightCard class="p-6 sm:p-8 h-full flex flex-col justify-between gap-6 rounded-2xl">
+              <article appSpotlightCard class="p-6 sm:p-8 h-full flex flex-col justify-between gap-6 rounded-[5px]">
                 <div class="space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="font-mono text-xs font-semibold text-[var(--brand)]">
                       {{ exp.organization }} · {{ i18n.t(exp.period) }}
                     </span>
                     @if (exp.badge) {
-                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--tech-sky)]">
+                      <span class="px-2.5 py-0.5 rounded-[3px] text-[11px] font-mono font-semibold border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)]">
                         {{ i18n.t(exp.badge) }}
                       </span>
                     }
                   </div>
 
                   <div>
-                    <h3 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+                    <h3 class="font-[var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
                       {{ exp.project }}
                     </h3>
                     <p class="mt-1 text-xs font-mono text-[var(--text-muted)]">
@@ -290,7 +305,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                   </p>
 
                   @if (exp.slug === 'la-pelu' && laPeluProject?.demoBadge) {
-                    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-xs font-mono text-[var(--text-secondary)] flex items-start gap-2">
+                    <div class="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3.5 py-2.5 text-xs font-mono text-[var(--text-secondary)] flex items-start gap-2">
                       <lucide-icon [img]="ShieldCheckIcon" [size]="15" class="text-[var(--brand)] shrink-0 mt-0.5" />
                       <span>{{ i18n.t(laPeluProject!.demoBadge!) }}</span>
                     </div>
@@ -299,8 +314,8 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                   <!-- Compact metrics row -->
                   <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
                     @for (m of exp.metrics.slice(0, 6); track m.value + m.label.es) {
-                      <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-2">
-                        <p class="font-[var(--font-display)] text-base font-bold text-[var(--text-primary)]">
+                      <div class="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-2">
+                        <p class="font-[var(--font-display)] text-base font-semibold text-[var(--text-primary)]">
                           {{ m.value }}
                         </p>
                         <p class="text-[11px] text-[var(--text-muted)] truncate">
@@ -313,7 +328,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                   <ul class="space-y-2 pt-1">
                     @for (item of exp.highlights[i18n.lang()].slice(0, 3); track item) {
                       <li class="flex items-start gap-2 text-xs sm:text-sm text-[var(--text-secondary)]">
-                        <lucide-icon [img]="CheckCircle2Icon" [size]="15" class="text-[var(--tech-sky)] shrink-0 mt-0.5" />
+                        <lucide-icon [img]="CheckCircle2Icon" [size]="15" class="text-[var(--text-secondary)] shrink-0 mt-0.5" />
                         <span>{{ item }}</span>
                       </li>
                     }
@@ -323,7 +338,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                 <div class="pt-4 border-t border-[var(--border-subtle)] space-y-4">
                   <div class="flex flex-wrap gap-1.5">
                     @for (tech of exp.stack.slice(0, 8); track tech) {
-                      <span class="px-2.5 py-1 rounded-md text-[11px] font-mono border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)]">
+                      <span class="px-2.5 py-1 rounded-[2px] text-[11px] font-mono border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)]">
                         {{ tech }}
                       </span>
                     }
@@ -345,7 +360,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
     </section>
 
     <!-- AI METHODOLOGY -->
-    <section class="py-16 sm:py-20">
+    <section appAppleScrollFade class="py-16 sm:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <app-section-header
           [kicker]="i18n.ui().home.aiKicker"
@@ -355,7 +370,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
 
         <blockquote
           appRevealOnScroll
-          class="mt-8 surface-card rounded-2xl p-6 sm:p-8 border-l-4 border-l-[var(--brand)]"
+          class="mt-8 liquid-glass rounded-[6px] p-6 sm:p-8 border-l-4 border-l-[var(--brand)]"
         >
           <div class="flex items-start gap-3">
             <lucide-icon [img]="SparklesIcon" [size]="20" class="text-[var(--brand)] shrink-0 mt-1" />
@@ -371,12 +386,12 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
               appSpotlightCard
               appRevealOnScroll
               [delay]="idx * 0.06"
-              class="surface-card rounded-2xl p-5 space-y-2.5"
+              class="liquid-glass rounded-[6px] p-5 space-y-2.5"
             >
-              <span class="font-mono text-xs font-bold text-[var(--tech-sky)]">
+              <span class="font-mono text-xs font-semibold text-[var(--brand)]">
                 // {{ pillar.step }}
               </span>
-              <h3 class="font-[var(--font-display)] text-base font-bold text-[var(--text-primary)]">
+              <h3 class="font-[var(--font-display)] text-base font-semibold text-[var(--text-primary)]">
                 {{ i18n.t(pillar.title) }}
               </h3>
               <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -389,7 +404,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
     </section>
 
     <!-- VERIFIED STACK MATRIX -->
-    <section class="py-16 sm:py-20">
+    <section appAppleScrollFade class="py-16 sm:py-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <app-section-header
           [kicker]="i18n.ui().home.stackKicker"
@@ -403,11 +418,11 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
               appSpotlightCard
               appRevealOnScroll
               [delay]="idx * 0.05"
-              class="surface-card rounded-2xl p-5 space-y-3"
+              class="liquid-glass rounded-[6px] p-5 space-y-3"
               [class.lg:col-span-2]="cat.id === 'backend-java'"
             >
               <div class="flex items-center justify-between gap-2">
-                <h3 class="font-[var(--font-display)] text-base font-bold text-[var(--text-primary)] flex items-center gap-2">
+                <h3 class="font-[var(--font-display)] text-base font-semibold text-[var(--text-primary)] flex items-center gap-2">
                   <lucide-icon [img]="cat.id === 'ai' ? TerminalIcon : LayersIcon" [size]="16" class="text-[var(--brand)]" />
                   <span>{{ i18n.t(cat.name) }}</span>
                 </h3>
@@ -418,7 +433,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
 
               <div class="flex flex-wrap gap-1.5">
                 @for (skill of cat.items; track skill) {
-                  <span class="px-2.5 py-1 rounded-lg text-xs font-mono border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)]">
+                  <span class="px-2.5 py-1 rounded-[2px] text-xs font-mono border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)]">
                     {{ skill }}
                   </span>
                 }
@@ -450,7 +465,6 @@ export class HomeComponent implements OnInit {
   readonly ArrowRightIcon = ArrowRight;
   readonly ArrowUpRightIcon = ArrowUpRight;
   readonly DownloadIcon = Download;
-  readonly MapPinIcon = MapPin;
   readonly ShieldCheckIcon = ShieldCheck;
   readonly CheckCircle2Icon = CheckCircle2;
   readonly SparklesIcon = Sparkles;

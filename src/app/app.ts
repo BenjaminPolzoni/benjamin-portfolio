@@ -13,6 +13,11 @@ import { NavbarComponent } from './shared/components/navbar/navbar.component';
   imports: [RouterOutlet, NavbarComponent, FooterComponent],
   template: `
     <div class="arch-grid-bg min-h-screen flex flex-col">
+      <!-- Top Liquid Glass Veil for Apple-style upward scroll softening -->
+      <div
+        aria-hidden="true"
+        class="top-liquid-veil pointer-events-none fixed top-0 inset-x-0 h-20 z-40"
+      ></div>
       <app-navbar />
       <main class="flex-1">
         <router-outlet />
@@ -35,7 +40,7 @@ export class App implements OnInit {
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe(() => {
         this.smoothScroll.scrollToTop();
-        setTimeout(() => this.smoothScroll.refreshScrollTrigger(), 120);
+        setTimeout(() => this.smoothScroll.refreshScrollTrigger(), 140);
       });
   }
 }

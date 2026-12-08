@@ -13,7 +13,7 @@ export class RevealOnScrollDirective implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly delay = input<number>(0);
-  readonly yOffset = input<number>(20);
+  readonly yOffset = input<number>(28);
 
   ngOnInit(): void {
     const node = this.el.nativeElement;
@@ -27,17 +27,18 @@ export class RevealOnScrollDirective implements OnInit {
 
     const tween = gsap.fromTo(
       node,
-      { autoAlpha: 0, y: this.yOffset() },
+      { autoAlpha: 0, y: this.yOffset(), filter: 'blur(8px)' },
       {
         autoAlpha: 1,
         y: 0,
-        duration: 0.65,
+        filter: 'blur(0px)',
+        duration: 0.7,
         delay: this.delay(),
         ease: 'power3.out',
-        clearProps: 'transform,opacity,visibility',
+        clearProps: 'transform,opacity,visibility,filter',
         scrollTrigger: {
           trigger: node,
-          start: 'top 88%',
+          start: 'top 90%',
           once: true,
         },
       }

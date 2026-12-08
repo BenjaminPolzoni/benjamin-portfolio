@@ -44,9 +44,9 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
               role="tab"
               [attr.aria-selected]="selectedFilter() === filter.id"
               (click)="selectedFilter.set(filter.id)"
-              class="px-3.5 py-2 rounded-xl text-xs font-mono font-semibold border transition-colors cursor-pointer"
+              class="px-3.5 py-2 rounded-[4px] text-xs font-mono font-semibold border transition-colors cursor-pointer"
               [class]="selectedFilter() === filter.id
-                ? 'bg-[var(--brand)] border-[var(--brand)] text-white shadow-xs'
+                ? 'bg-[var(--brand)] border-[var(--brand)] text-white'
                 : 'border-[var(--border-subtle)] bg-[var(--surface-glass)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'"
             >
               {{ i18n.t(filter.label) }}
@@ -56,7 +56,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
 
         <!-- Projects Grid -->
         @if (filteredProjects().length === 0) {
-          <div class="mt-10 surface-card rounded-2xl p-10 text-center text-sm text-[var(--text-muted)]">
+          <div class="mt-10 liquid-glass rounded-[6px] p-10 text-center text-sm text-[var(--text-muted)]">
             {{ i18n.ui().projects.empty }}
           </div>
         } @else {
@@ -64,19 +64,19 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
             @for (project of filteredProjects(); track project.slug; let idx = $index) {
               @if (project.slug === 'la-pelu' || project.slug === 'aula-quest') {
                 <app-border-beam appRevealOnScroll [delay]="idx * 0.04" class="md:col-span-2 lg:col-span-1">
-                  <article appSpotlightCard class="p-6 h-full flex flex-col justify-between gap-5 rounded-2xl">
+                  <article appSpotlightCard class="p-6 h-full flex flex-col justify-between gap-5 rounded-[5px]">
                     <div class="space-y-3.5">
                       <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--brand)]">
                           {{ i18n.t(project.categoryLabel) }}
                         </span>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-mono border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--tech-sky)]">
+                        <span class="px-2 py-0.5 rounded-[3px] text-[10px] font-mono border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)]">
                           {{ i18n.t(project.visibilityLabel) }}
                         </span>
                       </div>
 
                       <div>
-                        <h2 class="font-[var(--font-display)] text-xl font-bold text-[var(--text-primary)]">
+                        <h2 class="font-[var(--font-display)] text-xl font-semibold text-[var(--text-primary)]">
                           {{ project.title }}
                         </h2>
                         <p class="mt-1 text-xs font-mono text-[var(--text-muted)]">
@@ -89,7 +89,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                       </p>
 
                       @if (project.clientBadge) {
-                        <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-2 text-[11px] font-mono text-[var(--text-primary)] flex items-start gap-2">
+                        <div class="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-2 text-[11px] font-mono text-[var(--text-primary)] flex items-start gap-2">
                           <lucide-icon [img]="ShieldCheckIcon" [size]="14" class="text-[var(--brand)] shrink-0 mt-0.5" />
                           <span>{{ i18n.t(project.clientBadge) }}</span>
                         </div>
@@ -97,8 +97,8 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
 
                       <div class="grid grid-cols-2 gap-2">
                         @for (m of project.metrics.slice(0, 4); track m.value + m.label.es) {
-                          <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2.5 py-2">
-                            <p class="font-[var(--font-display)] text-sm font-bold text-[var(--text-primary)]">
+                          <div class="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-2.5 py-2">
+                            <p class="font-[var(--font-display)] text-sm font-semibold text-[var(--text-primary)]">
                               {{ m.value }}
                             </p>
                             <p class="text-[10px] text-[var(--text-muted)] truncate">
@@ -112,7 +112,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                     <div class="pt-4 border-t border-[var(--border-subtle)] space-y-3">
                       <div class="flex flex-wrap gap-1.5">
                         @for (tech of project.stack.slice(0, 5); track tech) {
-                          <span class="px-2 py-0.5 rounded-md text-[11px] font-mono border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)]">
+                          <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)]">
                             {{ tech }}
                           </span>
                         }
@@ -132,7 +132,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                             [href]="project.repoUrl"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-flex items-center gap-1 text-xs font-mono text-[var(--text-muted)] hover:text-[var(--tech-sky)] transition-colors"
+                            class="inline-flex items-center gap-1 text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
                           >
                             <lucide-icon [img]="FolderGit2Icon" [size]="13" />
                             <span>GitHub</span>
@@ -147,20 +147,20 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                   appSpotlightCard
                   appRevealOnScroll
                   [delay]="idx * 0.04"
-                  class="surface-card rounded-2xl p-6 flex flex-col justify-between gap-5"
+                  class="liquid-glass rounded-[6px] p-6 flex flex-col justify-between gap-5"
                 >
                   <div class="space-y-3.5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                       <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--brand)]">
                         {{ i18n.t(project.categoryLabel) }}
                       </span>
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-mono border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-muted)]">
+                      <span class="px-2 py-0.5 rounded-[3px] text-[10px] font-mono border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-muted)]">
                         {{ i18n.t(project.visibilityLabel) }}
                       </span>
                     </div>
 
                     <div>
-                      <h2 class="font-[var(--font-display)] text-xl font-bold text-[var(--text-primary)]">
+                      <h2 class="font-[var(--font-display)] text-xl font-semibold text-[var(--text-primary)]">
                         {{ project.title }}
                       </h2>
                       <p class="mt-1 text-xs font-mono text-[var(--text-muted)]">
@@ -174,7 +174,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
 
                     <div class="flex flex-wrap gap-2">
                       @for (m of project.metrics; track m.value + m.label.es) {
-                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-primary)]">
+                        <span class="px-2.5 py-1 rounded-[3px] text-xs font-mono border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-primary)]">
                           <strong>{{ m.value }}</strong> · {{ i18n.t(m.label) }}
                         </span>
                       }
@@ -184,7 +184,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                   <div class="pt-4 border-t border-[var(--border-subtle)] space-y-3">
                     <div class="flex flex-wrap gap-1.5">
                       @for (tech of project.stack.slice(0, 5); track tech) {
-                        <span class="px-2 py-0.5 rounded-md text-[11px] font-mono border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)]">
+                        <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)]">
                           {{ tech }}
                         </span>
                       }
@@ -204,7 +204,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                           [href]="project.repoUrl"
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="inline-flex items-center gap-1 text-xs font-mono text-[var(--text-muted)] hover:text-[var(--tech-sky)] transition-colors"
+                          class="inline-flex items-center gap-1 text-xs font-mono text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
                         >
                           <span>{{ i18n.ui().projects.viewRepo }}</span>
                           <lucide-icon [img]="ExternalLinkIcon" [size]="12" />

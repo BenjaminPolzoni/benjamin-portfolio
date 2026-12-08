@@ -9,7 +9,7 @@ import { I18nService } from '../../../core/services/i18n.service';
   standalone: true,
   imports: [RouterLink, LucideAngularModule],
   template: `
-    <footer class="border-t border-[var(--border-subtle)] bg-[var(--surface-glass)] backdrop-blur-sm">
+    <footer class="border-t border-[var(--border-subtle)] bg-[var(--surface-glass)] backdrop-blur-md">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div class="flex items-center gap-3">
           <img
@@ -17,10 +17,10 @@ import { I18nService } from '../../../core/services/i18n.service';
             alt="SoftZoni logo"
             width="36"
             height="36"
-            class="w-9 h-9 rounded-full object-cover border border-[var(--border-strong)]"
+            class="w-9 h-9 rounded-[4px] object-cover border border-[var(--border-strong)]"
           />
           <div>
-            <p class="font-[var(--font-display)] text-sm font-bold text-[var(--text-primary)]">
+            <p class="font-[var(--font-display)] text-sm font-semibold text-[var(--text-primary)]">
               Benjamin Polzoni · SoftZoni
             </p>
             <p class="text-xs text-[var(--text-muted)]">
@@ -47,7 +47,7 @@ import { I18nService } from '../../../core/services/i18n.service';
             [href]="identity.links.linkedin"
             target="_blank"
             rel="noopener noreferrer"
-            class="hover:text-[var(--tech-sky)] transition-colors"
+            class="hover:text-[var(--text-primary)] transition-colors"
           >
             LinkedIn
           </a>
@@ -55,14 +55,14 @@ import { I18nService } from '../../../core/services/i18n.service';
             [href]="identity.links.githubPersonal"
             target="_blank"
             rel="noopener noreferrer"
-            class="hover:text-[var(--tech-sky)] transition-colors"
+            class="hover:text-[var(--text-primary)] transition-colors"
           >
             GitHub
           </a>
           <button
             type="button"
             (click)="copyEmail()"
-            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--brand)] transition-colors cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--brand)] transition-colors cursor-pointer"
           >
             <lucide-icon [img]="copied() ? CheckIcon : CopyIcon" [size]="12" />
             <span>{{ copied() ? i18n.ui().contact.copiedToast : i18n.ui().footer.copyEmail }}</span>

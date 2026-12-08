@@ -11,6 +11,7 @@ export interface UiDictionary {
   };
   hero: {
     statusBadge: string;
+    subtitleLine: string;
     viewProjects: string;
     exploreSoftzoni: string;
     downloadCv: string;
@@ -118,9 +119,10 @@ export const UI_DICTIONARY: Record<Lang, UiDictionary> = {
       menuLabel: 'Abrir menú de navegación',
     },
     hero: {
-      statusBadge: 'Disponible · Inicio en 5 días · Córdoba / Remoto',
-      viewProjects: 'Ver 9 proyectos',
-      exploreSoftzoni: 'Explorar SoftZoni',
+      statusBadge: 'Córdoba, Argentina · Remoto mundial · Inicio en 5 días',
+      subtitleLine: 'Backend Java & Spring Boot · Full Stack Angular · Fundador de SoftZoni',
+      viewProjects: 'Ver proyectos',
+      exploreSoftzoni: 'SoftZoni',
       downloadCv: 'Descargar CV',
       contactMe: 'Contactar',
       scrollHint: 'Deslizá para ver arquitectura y métricas',
@@ -129,10 +131,10 @@ export const UI_DICTIONARY: Record<Lang, UiDictionary> = {
     home: {
       kpisKicker: '// métricas reales verificadas',
       kpisTitle: 'Evidencia de producción y escala',
-      graphKicker: '// arquitectura viva',
-      graphTitle: 'De Spring Boot & Kafka hasta Angular & MCP',
+      graphKicker: '// blueprint de ingeniería',
+      graphTitle: 'Arquitectura, Patrones, DevOps & Multi-Tenancy',
       graphSubtitle:
-        'Hacé clic o pasá el cursor sobre cada nodo para ver en qué proyecto real apliqué esa pieza.',
+        'Explorá las tres capas reales de mis sistemas: patrones de diseño y eventos, pipeline CI/CD con Docker y QA, y el aislamiento multi-tenant de La Pelu!.',
       featuredKicker: '// proyectos insignia',
       featuredTitle: 'Software en producción y sistemas distribuidos',
       featuredSubtitle:
@@ -257,10 +259,11 @@ export const UI_DICTIONARY: Record<Lang, UiDictionary> = {
       menuLabel: 'Open navigation menu',
     },
     hero: {
-      statusBadge: 'Available · 5-day notice · Córdoba / Remote',
-      viewProjects: 'View 9 projects',
-      exploreSoftzoni: 'Explore SoftZoni',
-      downloadCv: 'Download Resume',
+      statusBadge: 'Córdoba, Argentina · Worldwide Remote · 5-day notice',
+      subtitleLine: 'Backend Java & Spring Boot · Full Stack Angular · Founder of SoftZoni',
+      viewProjects: 'View projects',
+      exploreSoftzoni: 'SoftZoni',
+      downloadCv: 'Download CV',
       contactMe: 'Contact',
       scrollHint: 'Scroll for architecture & metrics',
       availabilityLabel: 'Availability',
@@ -268,10 +271,10 @@ export const UI_DICTIONARY: Record<Lang, UiDictionary> = {
     home: {
       kpisKicker: '// verified real metrics',
       kpisTitle: 'Production & scale evidence',
-      graphKicker: '// living architecture',
-      graphTitle: 'From Spring Boot & Kafka to Angular & MCP',
+      graphKicker: '// engineering blueprint',
+      graphTitle: 'Architecture, Design Patterns, DevOps & Multi-Tenancy',
       graphSubtitle:
-        'Click or hover any node to inspect the technology and the real project where I shipped it.',
+        'Switch across three live blueprints: system architecture & design patterns, Docker CI/CD & QA gates, and La Pelu! multi-tenant isolation.',
       featuredKicker: '// flagship systems',
       featuredTitle: 'Production SaaS & distributed microservices',
       featuredSubtitle:

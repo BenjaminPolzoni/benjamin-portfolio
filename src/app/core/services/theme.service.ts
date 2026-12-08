@@ -21,7 +21,7 @@ export class ThemeService {
         }
         const metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) {
-          metaTheme.setAttribute('content', current === 'dark' ? '#0B1220' : '#F7F4EE');
+          metaTheme.setAttribute('content', current === 'dark' ? '#09090B' : '#F5F5F7');
         }
       }
       try {

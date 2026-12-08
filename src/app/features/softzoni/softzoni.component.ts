@@ -42,7 +42,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                 alt="SoftZoni Logo"
                 width="52"
                 height="52"
-                class="w-13 h-13 rounded-full object-cover border-2 border-[var(--brand)] shadow-md"
+                class="w-13 h-13 rounded-[4px] object-cover border border-[var(--brand)]"
               />
               <div>
                 <p class="font-mono text-xs uppercase tracking-wider text-[var(--brand)] font-semibold">
@@ -54,7 +54,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
               </div>
             </div>
 
-            <h1 class="font-[var(--font-display)] text-3xl sm:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-tight">
+            <h1 class="font-[var(--font-display)] text-3xl sm:text-5xl font-semibold tracking-tight text-[var(--text-primary)] leading-tight">
               {{ i18n.ui().softzoni.title }}
             </h1>
 
@@ -65,7 +65,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
             <div class="flex flex-wrap gap-3 pt-1">
               <a
                 routerLink="/proyectos/la-pelu"
-                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white transition-colors shadow-md"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-[4px] text-sm font-semibold bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white transition-colors"
               >
                 <span>{{ i18n.ui().softzoni.ctaCaseStudy }}</span>
                 <lucide-icon [img]="ArrowRightIcon" [size]="16" />
@@ -75,7 +75,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                 [href]="identity.links.githubOrg"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-mono font-semibold border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--brand)] transition-colors"
+                class="liquid-glass inline-flex items-center gap-2 px-4 py-3 rounded-[4px] text-sm font-mono font-semibold text-[var(--text-primary)] hover:border-[var(--brand)] transition-colors"
               >
                 <span>GitHub &#64;SoftZoni</span>
                 <lucide-icon [img]="ExternalLinkIcon" [size]="14" />
@@ -84,7 +84,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
               <button
                 type="button"
                 (click)="scrollToContact()"
-                class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                class="inline-flex items-center gap-2 px-4 py-3 rounded-[4px] text-sm font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               >
                 <span>{{ i18n.ui().softzoni.ctaContact }}</span>
               </button>
@@ -93,11 +93,11 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
 
           <div class="lg:col-span-5">
             <app-border-beam>
-              <div class="p-3 rounded-2xl">
+              <div class="p-3 rounded-[5px]">
                 <img
                   [src]="identity.images.softzoniBrandHero"
                   alt="SoftZoni editorial code brand showcase"
-                  class="w-full h-auto rounded-xl object-cover shadow-sm"
+                  class="w-full h-auto rounded-[4px] object-cover"
                 />
               </div>
             </app-border-beam>
@@ -106,13 +106,13 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
 
         <!-- Client in Production + Demo Policy -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div appSpotlightCard appRevealOnScroll class="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8 space-y-4">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[var(--brand-soft)] text-[var(--brand)]">
+          <div appSpotlightCard appRevealOnScroll class="lg:col-span-7 liquid-glass rounded-[6px] p-6 sm:p-8 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[3px] text-xs font-mono font-semibold bg-[var(--brand-soft)] text-[var(--brand)]">
               <lucide-icon [img]="ShieldCheckIcon" [size]="14" />
               <span>{{ i18n.ui().softzoni.clientSectionTitle }}</span>
             </div>
 
-            <h2 class="font-[var(--font-display)] text-2xl font-bold text-[var(--text-primary)]">
+            <h2 class="font-[var(--font-display)] text-2xl font-semibold text-[var(--text-primary)]">
               {{ i18n.ui().softzoni.brandStoryTitle }}
             </h2>
 
@@ -125,8 +125,8 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
             </p>
 
             @if (laPelu?.demoBadge) {
-              <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4 text-xs font-mono text-[var(--text-primary)] flex items-start gap-2.5">
-                <lucide-icon [img]="LayersIcon" [size]="16" class="text-[var(--tech-sky)] shrink-0 mt-0.5" />
+              <div class="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4 text-xs font-mono text-[var(--text-primary)] flex items-start gap-2.5">
+                <lucide-icon [img]="LayersIcon" [size]="16" class="text-[var(--brand)] shrink-0 mt-0.5" />
                 <span>{{ i18n.t(laPelu!.demoBadge!) }}</span>
               </div>
             }
@@ -134,10 +134,10 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
 
           <!-- Metrics & Code Visual -->
           <div class="lg:col-span-5 flex flex-col gap-6">
-            <div appSpotlightCard appRevealOnScroll class="surface-card rounded-2xl p-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div appSpotlightCard appRevealOnScroll class="liquid-glass rounded-[6px] p-6 grid grid-cols-2 sm:grid-cols-3 gap-3">
               @for (m of laPelu?.metrics ?? []; track m.value + m.label.es) {
-                <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-3">
-                  <p class="font-[var(--font-display)] text-lg font-bold text-[var(--text-primary)]">
+                <div class="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-3">
+                  <p class="font-[var(--font-display)] text-lg font-semibold text-[var(--text-primary)]">
                     {{ m.value }}
                   </p>
                   <p class="text-[11px] text-[var(--text-muted)]">
@@ -147,11 +147,11 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
               }
             </div>
 
-            <div class="surface-card rounded-2xl p-3 overflow-hidden">
+            <div class="liquid-glass rounded-[6px] p-3 overflow-hidden">
               <img
                 [src]="identity.images.softzoniBrandCode"
                 alt="SoftZoni TypeScript engineering visual"
-                class="w-full h-48 sm:h-52 object-cover rounded-xl"
+                class="w-full h-48 sm:h-52 object-cover rounded-[4px]"
               />
             </div>
           </div>
@@ -170,10 +170,10 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                 appSpotlightCard
                 appRevealOnScroll
                 [delay]="idx * 0.06"
-                class="surface-card rounded-2xl p-6 space-y-2"
+                class="liquid-glass rounded-[6px] p-6 space-y-2"
               >
                 <span class="font-mono text-xs font-bold text-[var(--brand)]">0{{ idx + 1 }}</span>
-                <h3 class="font-[var(--font-display)] text-lg font-bold text-[var(--text-primary)]">
+                <h3 class="font-[var(--font-display)] text-lg font-semibold text-[var(--text-primary)]">
                   {{ mod.title }}
                 </h3>
                 <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -185,14 +185,14 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
         </div>
 
         <!-- Security & Multi-Tenancy -->
-        <div appSpotlightCard appRevealOnScroll class="surface-card rounded-2xl p-6 sm:p-8 space-y-5">
-          <h2 class="font-[var(--font-display)] text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
+        <div appSpotlightCard appRevealOnScroll class="liquid-glass rounded-[6px] p-6 sm:p-8 space-y-5">
+          <h2 class="font-[var(--font-display)] text-xl sm:text-2xl font-semibold text-[var(--text-primary)]">
             {{ i18n.ui().softzoni.securityTitle }}
           </h2>
           <ul class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             @for (item of i18n.ui().softzoni.securityItems; track item) {
               <li class="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]">
-                <lucide-icon [img]="CheckCircle2Icon" [size]="16" class="text-[var(--tech-sky)] shrink-0 mt-0.5" />
+                <lucide-icon [img]="CheckCircle2Icon" [size]="16" class="text-[var(--brand)] shrink-0 mt-0.5" />
                 <span>{{ item }}</span>
               </li>
             }
