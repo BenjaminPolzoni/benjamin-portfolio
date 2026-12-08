@@ -94,9 +94,9 @@ interface GraphEdge {
               <!-- Outer halo when active -->
               @if (selectedId() === node.id) {
                 <rect
-                  [attr.x]="node.x - 84"
+                  [attr.x]="node.x - 92"
                   [attr.y]="node.y - 34"
-                  width="168"
+                  width="184"
                   height="68"
                   rx="16"
                   fill="none"
@@ -107,9 +107,9 @@ interface GraphEdge {
               }
 
               <rect
-                [attr.x]="node.x - 78"
+                [attr.x]="node.x - 86"
                 [attr.y]="node.y - 28"
-                width="156"
+                width="172"
                 height="56"
                 rx="13"
                 class="fill-[var(--surface)] transition-all duration-200"
@@ -118,14 +118,14 @@ interface GraphEdge {
               />
 
               <circle
-                [attr.cx]="node.x - 60"
+                [attr.cx]="node.x - 68"
                 [attr.cy]="node.y - 10"
                 r="4"
                 [attr.fill]="accentColor(node.accent)"
               />
 
               <text
-                [attr.x]="node.x - 48"
+                [attr.x]="node.x - 56"
                 [attr.y]="node.y - 6"
                 class="font-mono text-[10px] uppercase tracking-wider fill-[var(--text-muted)]"
               >
@@ -133,9 +133,9 @@ interface GraphEdge {
               </text>
 
               <text
-                [attr.x]="node.x - 64"
+                [attr.x]="node.x - 72"
                 [attr.y]="node.y + 14"
-                class="font-sans text-[12px] font-semibold fill-[var(--text-primary)]"
+                class="font-sans text-[11.5px] font-semibold fill-[var(--text-primary)]"
               >
                 {{ node.label }}
               </text>
@@ -212,7 +212,7 @@ export class ArchitectureGraphComponent {
       id: 'gateway',
       label: 'API Gateway / Eureka',
       shortTag: 'EDGE · DISCOVERY',
-      x: 110,
+      x: 105,
       y: 170,
       accent: 'sky',
       role: { es: 'Enrutamiento & Service Discovery', en: 'Routing & Service Discovery' },
@@ -242,7 +242,7 @@ export class ArchitectureGraphComponent {
       id: 'kafka',
       label: 'Kafka · Outbox',
       shortTag: 'EVENT STREAM',
-      x: 525,
+      x: 530,
       y: 78,
       accent: 'indigo',
       role: { es: 'Consistencia eventual & eventos', en: 'Eventual Consistency & Events' },
@@ -257,7 +257,7 @@ export class ArchitectureGraphComponent {
       id: 'postgres',
       label: 'PostgreSQL Multi-Tenant',
       shortTag: 'PERSISTENCE',
-      x: 525,
+      x: 530,
       y: 262,
       accent: 'sky',
       role: { es: 'Schema por tenant + Flyway', en: 'Schema-per-Tenant + Flyway' },
@@ -272,7 +272,7 @@ export class ArchitectureGraphComponent {
       id: 'redis',
       label: 'Redis · WebSocket',
       shortTag: 'REALTIME · CACHE',
-      x: 755,
+      x: 765,
       y: 78,
       accent: 'sky',
       role: { es: 'Colas, caché & tiempo real', en: 'Queues, Cache & Live Updates' },
@@ -287,7 +287,7 @@ export class ArchitectureGraphComponent {
       id: 'angular',
       label: 'Angular 22 Signals',
       shortTag: 'FRONTEND · 3D',
-      x: 755,
+      x: 765,
       y: 175,
       accent: 'brand',
       role: { es: 'Zoneless UI, grafos & Three.js', en: 'Zoneless UI, Graphs & Three.js' },
@@ -302,7 +302,7 @@ export class ArchitectureGraphComponent {
       id: 'ai',
       label: 'Claude Code · MCP',
       shortTag: 'AI TOOLING',
-      x: 755,
+      x: 765,
       y: 272,
       accent: 'indigo',
       role: { es: 'Agentes, Skills & Taiga MCP', en: 'Agents, Skills & Taiga MCP' },
@@ -320,7 +320,7 @@ export class ArchitectureGraphComponent {
       id: 'e-gw-spring',
       from: 'gateway',
       to: 'spring',
-      path: 'M 188 170 L 237 170',
+      path: 'M 191 170 L 229 170',
       color: '#38BDF8',
       duration: '2.4s',
     },
@@ -328,7 +328,7 @@ export class ArchitectureGraphComponent {
       id: 'e-spring-kafka',
       from: 'spring',
       to: 'kafka',
-      path: 'M 393 154 C 430 130, 425 78, 447 78',
+      path: 'M 401 154 C 425 130, 424 78, 444 78',
       color: '#818CF8',
       duration: '2.8s',
     },
@@ -336,7 +336,7 @@ export class ArchitectureGraphComponent {
       id: 'e-spring-pg',
       from: 'spring',
       to: 'postgres',
-      path: 'M 393 186 C 430 210, 425 262, 447 262',
+      path: 'M 401 186 C 425 210, 424 262, 444 262',
       color: '#38BDF8',
       duration: '3.0s',
     },
@@ -344,7 +344,7 @@ export class ArchitectureGraphComponent {
       id: 'e-kafka-redis',
       from: 'kafka',
       to: 'redis',
-      path: 'M 603 78 L 677 78',
+      path: 'M 616 78 L 679 78',
       color: '#38BDF8',
       duration: '2.2s',
     },
@@ -352,7 +352,7 @@ export class ArchitectureGraphComponent {
       id: 'e-spring-angular',
       from: 'spring',
       to: 'angular',
-      path: 'M 393 170 L 677 175',
+      path: 'M 401 170 L 679 175',
       color: '#D94E28',
       duration: '3.2s',
     },
@@ -360,7 +360,7 @@ export class ArchitectureGraphComponent {
       id: 'e-pg-ai',
       from: 'postgres',
       to: 'ai',
-      path: 'M 603 262 L 677 272',
+      path: 'M 616 262 L 679 272',
       color: '#818CF8',
       duration: '2.9s',
     },
