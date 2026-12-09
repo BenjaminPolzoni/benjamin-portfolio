@@ -1,0 +1,5 @@
+# Never upload private local Obsidian vault on Vercel CLI deploys
+Informacion-benjamin-polzoni/
+node_modules/
+.angular/
+dist/
