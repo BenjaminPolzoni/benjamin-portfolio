@@ -57,7 +57,6 @@ export interface UiDictionary {
     diagramTitle: string;
     presentationTitle: string;
     watchOnYoutube: string;
-    presentationBadge: string;
   };
   softzoni: {
     kicker: string;
@@ -142,7 +141,7 @@ export const UI_DICTIONARY: Record<Lang, UiDictionary> = {
       featuredTitle: 'Software en producción y sistemas distribuidos',
       featuredSubtitle:
         'Dos sistemas centrales que resumen mi forma de construir: producto B2B real con cliente pago y microservicios coordinados a escala.',
-      viewCaseStudy: 'Ver caso de estudio',
+      viewCaseStudy: 'Ir al proyecto',
       allProjectsCta: 'Explorar los 9 proyectos',
       aiKicker: 'ingeniería asistida por IA',
       aiTitle: 'Velocidad con IA, rigor de ingeniería',
@@ -174,7 +173,6 @@ export const UI_DICTIONARY: Record<Lang, UiDictionary> = {
       diagramTitle: 'Mapa visual de arquitectura',
       presentationTitle: 'Videos de presentación de la plataforma',
       watchOnYoutube: 'Ver en YouTube',
-      presentationBadge: 'Presentación en YouTube · 2 videos (UTN FRC)',
     },
     softzoni: {
       kicker: 'Marca y producto SaaS',
@@ -285,7 +283,7 @@ export const UI_DICTIONARY: Record<Lang, UiDictionary> = {
       featuredTitle: 'Production SaaS & distributed microservices',
       featuredSubtitle:
         'Two flagship systems summarizing how I engineer: a paying-client B2B SaaS in production and large-scale event-driven microservices.',
-      viewCaseStudy: 'Read case study',
+      viewCaseStudy: 'Go to project',
       allProjectsCta: 'Explore all 9 projects',
       aiKicker: 'AI-assisted engineering',
       aiTitle: 'AI speed, engineering rigor',
@@ -317,7 +315,6 @@ export const UI_DICTIONARY: Record<Lang, UiDictionary> = {
       diagramTitle: 'Visual architecture map',
       presentationTitle: 'Platform presentation videos',
       watchOnYoutube: 'Watch on YouTube',
-      presentationBadge: 'YouTube Presentation · 2 videos (UTN FRC)',
     },
     softzoni: {
       kicker: 'Brand & SaaS product',

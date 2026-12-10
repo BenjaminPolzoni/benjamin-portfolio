@@ -9,7 +9,6 @@ import {
   GraduationCap,
   Languages,
   MapPin,
-  Play,
   Sparkles,
 } from 'lucide-angular';
 import {
@@ -157,22 +156,6 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                     </li>
                   }
                 </ul>
-
-                @if (exp.presentationLinks?.length) {
-                  <div class="pt-2 flex flex-wrap gap-2.5">
-                    @for (vid of exp.presentationLinks!; track vid.url) {
-                      <a
-                        [href]="vid.url"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-primary)] hover:border-[var(--brand)] hover:text-[var(--brand)] transition-colors"
-                      >
-                        <lucide-icon [img]="PlayIcon" [size]="13" class="text-[var(--brand)]" />
-                        <span>YouTube · {{ i18n.t(vid.label) }}</span>
-                      </a>
-                    }
-                  </div>
-                }
               </article>
             }
           </div>
@@ -282,6 +265,5 @@ export class AboutComponent {
   readonly GraduationCapIcon = GraduationCap;
   readonly AwardIcon = Award;
   readonly LanguagesIcon = Languages;
-  readonly PlayIcon = Play;
   readonly SparklesIcon = Sparkles;
 }

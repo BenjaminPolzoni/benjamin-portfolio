@@ -11,6 +11,7 @@ import {
 } from 'lucide-angular';
 import { getProjectBySlug } from '../../core/data/projects.data';
 import { I18nService } from '../../core/services/i18n.service';
+import { SmoothScrollService } from '../../core/services/smooth-scroll.service';
 import { ContactSectionComponent } from '../../shared/components/contact-section/contact-section.component';
 import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.directive';
 
@@ -85,13 +86,14 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                     </a>
                   }
                   @if (item.presentationVideos?.length) {
-                    <a
-                      href="#presentacion"
-                      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white transition-colors"
+                    <button
+                      type="button"
+                      (click)="scrollToPresentation()"
+                      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white transition-colors cursor-pointer"
                     >
                       <lucide-icon [img]="PlayIcon" [size]="14" />
                       <span>{{ i18n.ui().projects.presentationTitle }}</span>
-                    </a>
+                    </button>
                   }
                 </div>
               }
@@ -334,6 +336,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
 })
 export class ProjectDetailComponent {
   readonly i18n = inject(I18nService);
+  private readonly smoothScroll = inject(SmoothScrollService);
   readonly slug = input<string>('');
   readonly project = computed(() => getProjectBySlug(this.slug()));
 
@@ -343,4 +346,8 @@ export class ProjectDetailComponent {
   readonly LayersIcon = Layers;
   readonly PlayIcon = Play;
   readonly ShieldCheckIcon = ShieldCheck;
+
+  scrollToPresentation(): void {
+    this.smoothScroll.scrollToTarget('#presentacion');
+  }
 }

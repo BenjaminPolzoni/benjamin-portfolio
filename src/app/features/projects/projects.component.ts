@@ -5,7 +5,6 @@ import {
   ArrowRight,
   ExternalLink,
   FolderGit2,
-  Play,
   ShieldCheck,
 } from 'lucide-angular';
 import { PROJECTS, PROJECT_FILTERS, ProjectCategory } from '../../core/data/projects.data';
@@ -93,11 +92,6 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                         <a [attr.href]="project.clientUrl" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-2 text-[11px] text-[var(--text-primary)] flex items-start gap-2 hover:border-[var(--brand)] transition-colors">
                           <lucide-icon [img]="ShieldCheckIcon" [size]="14" class="text-[var(--brand)] shrink-0 mt-0.5" />
                           <span>{{ i18n.t(project.clientBadge) }} ↗</span>
-                        </a>
-                      } @else if (project.presentationVideos?.length) {
-                        <a [routerLink]="['/proyectos', project.slug]" fragment="presentacion" class="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] px-3 py-2 text-[11px] text-[var(--text-primary)] flex items-start gap-2 hover:border-[var(--brand)] transition-colors">
-                          <lucide-icon [img]="PlayIcon" [size]="14" class="text-[var(--brand)] shrink-0 mt-0.5" />
-                          <span>{{ i18n.ui().projects.presentationBadge }}</span>
                         </a>
                       }
 
@@ -237,7 +231,6 @@ export class ProjectsComponent {
   readonly ArrowRightIcon = ArrowRight;
   readonly ExternalLinkIcon = ExternalLink;
   readonly FolderGit2Icon = FolderGit2;
-  readonly PlayIcon = Play;
   readonly ShieldCheckIcon = ShieldCheck;
 
   readonly filteredProjects = computed(() => {
