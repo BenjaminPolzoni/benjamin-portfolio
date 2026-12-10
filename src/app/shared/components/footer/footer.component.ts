@@ -17,7 +17,7 @@ import { I18nService } from '../../../core/services/i18n.service';
             alt="SoftZoni logo"
             width="36"
             height="36"
-            class="w-9 h-9 rounded-[4px] object-cover border border-[var(--border-strong)]"
+            class="w-9 h-9 rounded-xl object-cover border border-[var(--border-strong)]"
           />
           <div>
             <p class="font-[var(--font-display)] text-sm font-semibold text-[var(--text-primary)]">
@@ -29,7 +29,7 @@ import { I18nService } from '../../../core/services/i18n.service';
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-[var(--text-secondary)]">
+        <div class="flex flex-wrap items-center gap-4 text-xs text-[var(--text-secondary)]">
           <a routerLink="/" class="hover:text-[var(--brand)] transition-colors">
             {{ i18n.ui().nav.home }}
           </a>
@@ -62,7 +62,7 @@ import { I18nService } from '../../../core/services/i18n.service';
           <button
             type="button"
             (click)="copyEmail()"
-            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--brand)] transition-colors cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--brand)] transition-colors cursor-pointer"
           >
             <lucide-icon [img]="copied() ? CheckIcon : CopyIcon" [size]="12" />
             <span>{{ copied() ? i18n.ui().contact.copiedToast : i18n.ui().footer.copyEmail }}</span>

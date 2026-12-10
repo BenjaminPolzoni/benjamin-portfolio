@@ -45,3 +45,4 @@ Thumbs.db
 # Private local Obsidian vault (NEVER commit or push personal info)
 /Informacion-benjamin-polzoni/
 Informacion-benjamin-polzoni/
+.vercel

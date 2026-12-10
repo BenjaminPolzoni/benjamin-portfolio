@@ -52,7 +52,7 @@ interface BlueprintTab {
   standalone: true,
   imports: [RouterLink, LucideAngularModule],
   template: `
-    <div class="liquid-glass rounded-[6px] p-4 sm:p-6">
+    <div class="liquid-glass rounded-2xl p-4 sm:p-6">
       <!-- Top Bar: 3 Square Liquid Glass Tabs + Legend -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[var(--border-subtle)]">
         <div class="flex flex-wrap gap-2" role="tablist" aria-label="Architecture Blueprint Views">
@@ -62,7 +62,7 @@ interface BlueprintTab {
               role="tab"
               [attr.aria-selected]="activeTabId() === tab.id"
               (click)="selectTab(tab.id)"
-              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[4px] font-mono text-xs font-semibold border transition-colors cursor-pointer"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl font-mono text-xs font-semibold border transition-colors cursor-pointer"
               [class]="activeTabId() === tab.id
                 ? 'bg-[var(--brand)] border-[var(--brand)] text-white'
                 : 'border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'"
@@ -226,7 +226,7 @@ interface BlueprintTab {
           <button
             type="button"
             (click)="selectNode(node.id)"
-            class="px-2.5 py-1 rounded-[3px] font-mono text-[11px] border transition-colors cursor-pointer"
+            class="px-2.5 py-1 rounded-lg font-mono text-[11px] border transition-colors cursor-pointer"
             [class]="selectedNodeId() === node.id
               ? 'border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--text-primary)] font-semibold'
               : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'"
@@ -239,12 +239,12 @@ interface BlueprintTab {
       <!-- Square Liquid Glass Inspector Panel -->
       @if (activeNode(); as active) {
         <div
-          class="liquid-glass mt-4 rounded-[6px] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+          class="liquid-glass mt-4 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
         >
           <div class="space-y-2 max-w-3xl">
             <div class="flex flex-wrap items-center gap-2">
               <span
-                class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[2px] text-[11px] font-mono font-semibold bg-[var(--brand-soft)] text-[var(--brand)]"
+                class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-mono font-semibold bg-[var(--brand-soft)] text-[var(--brand)]"
               >
                 <lucide-icon [img]="CpuIcon" [size]="12" />
                 <span>{{ i18n.t(active.category) }}</span>
@@ -264,7 +264,7 @@ interface BlueprintTab {
 
             <div class="flex flex-wrap gap-1.5 pt-1">
               @for (tag of active.tags; track tag) {
-                <span class="px-2 py-0.5 rounded-[2px] text-[11px] font-mono border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)]">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-secondary)]">
                   {{ tag }}
                 </span>
               }
@@ -273,7 +273,7 @@ interface BlueprintTab {
 
           <a
             [routerLink]="active.routeLink"
-            class="inline-flex items-center gap-2 self-start md:self-center shrink-0 px-4 py-2.5 rounded-[4px] text-xs font-mono font-semibold bg-[var(--surface)] border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--brand)] hover:text-[var(--brand)] transition-colors"
+            class="inline-flex items-center gap-2 self-start md:self-center shrink-0 px-4 py-2.5 rounded-xl text-xs font-mono font-semibold bg-[var(--surface)] border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--brand)] hover:text-[var(--brand)] transition-colors"
           >
             <span>{{ active.projectLabel }}</span>
             <lucide-icon [img]="ArrowUpRightIcon" [size]="14" />

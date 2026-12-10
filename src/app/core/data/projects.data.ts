@@ -27,6 +27,7 @@ export interface ProjectItem {
   evidenceLinks?: { label: LocalizedText; url: string }[];
   demoBadge?: LocalizedText;
   clientBadge?: LocalizedText;
+  clientUrl?: string;
   summary: LocalizedText;
   problem: LocalizedText;
   architecture: LocalizedText;
@@ -70,6 +71,7 @@ export const PROJECTS: ProjectItem[] = [
       es: 'Cliente pago real: Walter Luque Estilistas (Córdoba)',
       en: 'Paying client in production: Walter Luque Estilistas (Córdoba)',
     },
+    clientUrl: 'https://walterluqueestilistas.softzoni.com',
     demoBadge: {
       es: 'Demo interactiva próximamente en demo.softzoni.com (entorno solo lectura con datos sintéticos)',
       en: 'Interactive demo coming soon at demo.softzoni.com (read-only with synthetic data)',

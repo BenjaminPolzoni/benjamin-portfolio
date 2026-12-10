@@ -4,11 +4,11 @@ import { Component } from '@angular/core';
   selector: 'app-border-beam',
   standalone: true,
   template: `
-    <div class="relative rounded-[6px] p-[1.5px] overflow-hidden group">
+    <div class="relative rounded-2xl p-[1.5px] overflow-hidden group">
       <!-- Animated perimeter conic beam (Terracotta -> Titanium Silver) -->
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 overflow-hidden rounded-[6px]"
+        class="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"
       >
         <div
           class="border-beam-rotator absolute left-1/2 top-1/2 h-[220%] w-[220%] opacity-70 group-hover:opacity-100 transition-opacity duration-300"
@@ -17,7 +17,7 @@ import { Component } from '@angular/core';
       </div>
 
       <!-- Inner card surface -->
-      <div class="relative z-10 h-full w-full rounded-[5px] bg-[var(--surface)] dark:bg-[#121215]">
+      <div class="relative z-10 h-full w-full rounded-[15px] bg-[var(--surface)] dark:bg-[#121215]">
         <ng-content />
       </div>
     </div>

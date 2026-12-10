@@ -54,7 +54,7 @@ export interface AiValidationPillar {
 
 export const PROFILE_IDENTITY = {
   name: 'Benjamin Polzoni',
-  kicker: '// backend · full stack · AI-assisted',
+  kicker: 'backend · full stack · AI-assisted',
   location: {
     es: 'Córdoba, Argentina (UTC-3)',
     en: 'Córdoba, Argentina (UTC-3)',
@@ -83,7 +83,7 @@ export const PROFILE_IDENTITY = {
     cvEn: '/assets/cv/Benjamin-Polzoni-CV-en.pdf',
   },
   images: {
-    profile: '/assets/images/benjamin-profile.jpg',
+    profile: '/assets/images/benjamin-portrait.jpg',
     softzoniLogo: '/assets/images/softzoni-logo.jpg',
     softzoniBrandHero: '/assets/images/softzoni-brand-hero.jpg',
     softzoniBrandCode: '/assets/images/softzoni-brand-code.jpg',

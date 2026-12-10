@@ -129,30 +129,30 @@ export const UI_DICTIONARY: Record<Lang, UiDictionary> = {
       availabilityLabel: 'Disponibilidad',
     },
     home: {
-      kpisKicker: '// métricas reales verificadas',
+      kpisKicker: 'métricas reales verificadas',
       kpisTitle: 'Evidencia de producción y escala',
-      graphKicker: '// blueprint de ingeniería',
+      graphKicker: 'blueprint de ingeniería',
       graphTitle: 'Arquitectura, Patrones, DevOps & Multi-Tenancy',
       graphSubtitle:
         'Explorá las tres capas reales de mis sistemas: patrones de diseño y eventos, pipeline CI/CD con Docker y QA, y el aislamiento multi-tenant de La Pelu!.',
-      featuredKicker: '// proyectos insignia',
+      featuredKicker: 'proyectos insignia',
       featuredTitle: 'Software en producción y sistemas distribuidos',
       featuredSubtitle:
         'Dos sistemas centrales que resumen mi forma de construir: producto B2B real con cliente pago y microservicios coordinados a escala.',
       viewCaseStudy: 'Ver caso de estudio',
       allProjectsCta: 'Explorar los 9 proyectos',
-      aiKicker: '// ingeniería asistida por IA',
+      aiKicker: 'ingeniería asistida por IA',
       aiTitle: 'Velocidad con IA, rigor de ingeniería',
       aiSubtitle:
         'Cómo orquesto Claude Code, Antigravity y servidores MCP propios sin resignar tests, contratos ni revisiones.',
-      stackKicker: '// stack técnico respaldado',
+      stackKicker: 'stack técnico respaldado',
       stackTitle: 'Herramientas probadas en código real',
       stackSubtitle:
         'Organizado por capa: únicamente tecnologías respaldadas por commits, tests y sistemas desplegados.',
       marqueeLabel: 'Tecnologías en uso activo',
     },
     projects: {
-      kicker: '// catálogo técnico',
+      kicker: 'catálogo técnico',
       title: 'Proyectos y sistemas construidos',
       subtitle:
         'Desde un SaaS multi-tenant en producción hasta microservicios con Kafka, herramientas MCP, simuladores 3D y Web APIs en .NET.',
@@ -171,7 +171,7 @@ export const UI_DICTIONARY: Record<Lang, UiDictionary> = {
       diagramTitle: 'Mapa visual de arquitectura',
     },
     softzoni: {
-      kicker: '// marca & producto saas',
+      kicker: 'Marca y producto SaaS',
       title: 'SoftZoni & La Pelu!',
       subtitle:
         'Software Development Zone: estudio independiente donde diseño, construyo y opero software vertical para negocios reales.',
@@ -214,7 +214,7 @@ export const UI_DICTIONARY: Record<Lang, UiDictionary> = {
       ctaContact: 'Hablemos de tu equipo o producto',
     },
     about: {
-      kicker: '// perfil profesional',
+      kicker: 'perfil profesional',
       title: 'Sobre Benjamin Polzoni',
       subtitle:
         'Backend Developer Java / Spring Boot y Full Stack con Angular desde Córdoba, Argentina. Enfocado en arquitectura limpia, datos confiables y entrega continua.',
@@ -228,7 +228,7 @@ export const UI_DICTIONARY: Record<Lang, UiDictionary> = {
       availabilityTitle: 'Modalidad y disponibilidad',
     },
     contact: {
-      kicker: '// contacto directo',
+      kicker: 'contacto directo',
       title: 'Construyamos software sólido juntos',
       subtitle:
         'Disponible para sumarme a equipos Backend (Java / Spring Boot) o Full Stack (Angular) en modalidad remota o con mudanza, con inicio en 5 días.',
@@ -269,30 +269,30 @@ export const UI_DICTIONARY: Record<Lang, UiDictionary> = {
       availabilityLabel: 'Availability',
     },
     home: {
-      kpisKicker: '// verified real metrics',
+      kpisKicker: 'verified real metrics',
       kpisTitle: 'Production & scale evidence',
-      graphKicker: '// engineering blueprint',
+      graphKicker: 'engineering blueprint',
       graphTitle: 'Architecture, Design Patterns, DevOps & Multi-Tenancy',
       graphSubtitle:
         'Switch across three live blueprints: system architecture & design patterns, Docker CI/CD & QA gates, and La Pelu! multi-tenant isolation.',
-      featuredKicker: '// flagship systems',
+      featuredKicker: 'flagship systems',
       featuredTitle: 'Production SaaS & distributed microservices',
       featuredSubtitle:
         'Two flagship systems summarizing how I engineer: a paying-client B2B SaaS in production and large-scale event-driven microservices.',
       viewCaseStudy: 'Read case study',
       allProjectsCta: 'Explore all 9 projects',
-      aiKicker: '// AI-assisted engineering',
+      aiKicker: 'AI-assisted engineering',
       aiTitle: 'AI speed, engineering rigor',
       aiSubtitle:
         'How I orchestrate Claude Code, Antigravity, and custom MCP servers without compromising tests, contracts, or reviews.',
-      stackKicker: '// verified tech stack',
+      stackKicker: 'verified tech stack',
       stackTitle: 'Battle-tested across real repositories',
       stackSubtitle:
         'Organized by layer: strictly technologies backed by commits, automated tests, and deployed systems.',
       marqueeLabel: 'Core active technologies',
     },
     projects: {
-      kicker: '// engineering catalog',
+      kicker: 'engineering catalog',
       title: 'Built systems & projects',
       subtitle:
         'From a multi-tenant SaaS running in production to Kafka microservices, custom MCP servers, 3D Angular simulators, and .NET Web APIs.',
@@ -311,7 +311,7 @@ export const UI_DICTIONARY: Record<Lang, UiDictionary> = {
       diagramTitle: 'Visual architecture map',
     },
     softzoni: {
-      kicker: '// brand & saas product',
+      kicker: 'Brand & SaaS product',
       title: 'SoftZoni & La Pelu!',
       subtitle:
         'Software Development Zone: independent studio where I design, build, and operate vertical software for real businesses.',
@@ -354,7 +354,7 @@ export const UI_DICTIONARY: Record<Lang, UiDictionary> = {
       ctaContact: "Let's talk about your team or product",
     },
     about: {
-      kicker: '// professional profile',
+      kicker: 'professional profile',
       title: 'About Benjamin Polzoni',
       subtitle:
         'Backend Developer Java / Spring Boot and Full Stack Angular engineer from Córdoba, Argentina. Focused on clean architecture, reliable data, and steady delivery.',
@@ -368,7 +368,7 @@ export const UI_DICTIONARY: Record<Lang, UiDictionary> = {
       availabilityTitle: 'Work mode & availability',
     },
     contact: {
-      kicker: '// direct contact',
+      kicker: 'direct contact',
       title: "Let's build reliable software together",
       subtitle:
         'Available to join Backend (Java / Spring Boot) or Full Stack (Angular) teams remotely or relocating, ready to start within 5 days.',

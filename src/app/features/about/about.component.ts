@@ -39,21 +39,21 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
     <section class="pt-28 sm:pt-34 pb-16">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-16">
         <!-- Header / Bio -->
-        <div class="liquid-glass rounded-[6px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="liquid-glass rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-4 flex flex-col items-start gap-4">
             <img
               [src]="identity.images.profile"
               alt="Benjamin Polzoni"
               width="240"
               height="280"
-              class="w-44 h-52 sm:w-52 sm:h-60 rounded-[6px] object-cover object-top border border-[var(--border-strong)]"
+              class="w-44 h-52 sm:w-52 sm:h-60 rounded-2xl object-cover object-top border border-[var(--border-strong)]"
             />
             <div class="space-y-1">
-              <p class="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--text-secondary)]">
+              <p class="inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
                 <lucide-icon [img]="MapPinIcon" [size]="14" class="text-[var(--brand)]" />
                 <span>{{ i18n.t(identity.location) }}</span>
               </p>
-              <p class="text-xs font-mono text-[var(--text-muted)]">
+              <p class="text-xs text-[var(--text-muted)]">
                 {{ identity.kicker }}
               </p>
             </div>
@@ -61,13 +61,13 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
 
           <div class="lg:col-span-8 space-y-5">
             <div>
-              <p class="font-mono text-xs uppercase tracking-wider text-[var(--brand)] font-semibold mb-2">
+              <p class="text-xs first-letter:uppercase text-[var(--brand)] font-semibold mb-2">
                 {{ i18n.ui().about.kicker }}
               </p>
               <h1 class="font-[var(--font-display)] text-3xl sm:text-4xl font-semibold text-[var(--text-primary)] tracking-tight">
                 {{ i18n.ui().about.title }}
               </h1>
-              <p class="mt-2 font-mono text-xs sm:text-sm text-[var(--text-secondary)]">
+              <p class="mt-2 text-xs sm:text-sm text-[var(--text-secondary)]">
                 {{ i18n.t(identity.headline) }}
               </p>
             </div>
@@ -76,8 +76,8 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
               {{ i18n.t(identity.bio) }}
             </p>
 
-            <div class="rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4">
-              <p class="font-mono text-xs font-semibold text-[var(--text-primary)] mb-1">
+            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] p-4">
+              <p class="text-xs font-semibold text-[var(--text-primary)] mb-1">
                 {{ i18n.ui().about.availabilityTitle }}
               </p>
               <p class="text-xs sm:text-sm text-[var(--text-secondary)]">
@@ -90,7 +90,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
               <a
                 [href]="identity.links.cvEs"
                 download="Benjamin-Polzoni-CV-es.pdf"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] text-xs font-mono font-semibold bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white transition-colors"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white transition-colors"
               >
                 <lucide-icon [img]="DownloadIcon" [size]="14" />
                 <span>{{ i18n.ui().about.cvEsButton }}</span>
@@ -98,7 +98,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
               <a
                 [href]="identity.links.cvEn"
                 download="Benjamin-Polzoni-CV-en.pdf"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] text-xs font-mono font-semibold border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--brand)] transition-colors"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--brand)] transition-colors"
               >
                 <lucide-icon [img]="DownloadIcon" [size]="14" />
                 <span>{{ i18n.ui().about.cvEnButton }}</span>
@@ -110,7 +110,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
         <!-- Experience Timeline -->
         <div>
           <app-section-header
-            kicker="// timeline"
+            [kicker]="i18n.lang() === 'es' ? 'Trayectoria' : 'Timeline'"
             [title]="i18n.ui().about.timelineTitle"
           />
 
@@ -120,24 +120,24 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                 appSpotlightCard
                 appRevealOnScroll
                 [delay]="idx * 0.08"
-                class="liquid-glass rounded-[6px] p-6 sm:p-8 space-y-4"
+                class="liquid-glass rounded-2xl p-6 sm:p-8 space-y-4"
               >
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p class="font-mono text-xs font-semibold text-[var(--brand)]">
+                    <p class="text-xs font-semibold text-[var(--brand)]">
                       {{ exp.organization }} · {{ i18n.t(exp.period) }}
                     </p>
                     <h2 class="font-[var(--font-display)] text-2xl font-semibold text-[var(--text-primary)] mt-1">
                       {{ exp.project }}
                     </h2>
-                    <p class="text-xs font-mono text-[var(--text-muted)] mt-0.5">
+                    <p class="text-xs text-[var(--text-muted)] mt-0.5">
                       {{ i18n.t(exp.role) }} · {{ i18n.t(exp.location) }}
                     </p>
                   </div>
 
                   <a
                     [routerLink]="['/proyectos', exp.slug]"
-                    class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[var(--brand)] hover:underline"
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand)] hover:underline"
                   >
                     <span>{{ i18n.ui().home.viewCaseStudy }}</span>
                     <lucide-icon [img]="ArrowRightIcon" [size]="14" />
@@ -151,7 +151,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                 <ul class="space-y-2">
                   @for (h of exp.highlights[i18n.lang()]; track h) {
                     <li class="flex items-start gap-2 text-sm text-[var(--text-secondary)]">
-                      <lucide-icon [img]="CheckCircle2Icon" [size]="15" class="text-[var(--brand)] shrink-0 mt-0.5" />
+                      <lucide-icon [img]="CheckCircle2Icon" [size]="15" class="text-[var(--text-muted)] shrink-0 mt-0.5" />
                       <span>{{ h }}</span>
                     </li>
                   }
@@ -174,20 +174,20 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                 appSpotlightCard
                 appRevealOnScroll
                 [delay]="idx * 0.06"
-                class="liquid-glass rounded-[6px] p-5 sm:p-6 space-y-2"
+                class="liquid-glass rounded-2xl p-5 sm:p-6 space-y-2"
               >
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-mono text-xs font-semibold text-[var(--brand)]">
+                  <span class="text-xs font-semibold text-[var(--brand)]">
                     {{ edu.institution }}
                   </span>
-                  <span class="font-mono text-xs text-[var(--text-muted)]">
+                  <span class="text-xs text-[var(--text-muted)]">
                     {{ i18n.t(edu.period) }}
                   </span>
                 </div>
                 <h3 class="font-[var(--font-display)] text-lg font-semibold text-[var(--text-primary)]">
                   {{ i18n.t(edu.title) }}
                 </h3>
-                <p class="text-xs font-mono text-[var(--text-secondary)] flex items-center gap-1.5">
+                <p class="text-xs text-[var(--text-secondary)] flex items-center gap-1.5">
                   <lucide-icon [img]="AwardIcon" [size]="13" class="text-[var(--brand)]" />
                   <span>{{ i18n.t(edu.status) }}</span>
                 </p>
@@ -204,7 +204,7 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
               <span>{{ i18n.ui().about.languagesTitle }}</span>
             </h2>
 
-            <div class="liquid-glass rounded-[6px] p-6 space-y-4">
+            <div class="liquid-glass rounded-2xl p-6 space-y-4">
               @for (langItem of languages; track langItem.name.es) {
                 <div class="pb-3 last:pb-0 border-b last:border-b-0 border-[var(--border-subtle)]">
                   <p class="font-[var(--font-display)] text-base font-semibold text-[var(--text-primary)]">
@@ -226,14 +226,14 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
             <span>{{ i18n.ui().about.aiSectionTitle }}</span>
           </h2>
 
-          <blockquote class="liquid-glass rounded-[6px] p-6 border-l-4 border-l-[var(--brand)] text-sm sm:text-base text-[var(--text-primary)] leading-relaxed">
+          <blockquote class="liquid-glass rounded-2xl p-6 border-l-4 border-l-[var(--brand)] text-sm sm:text-base text-[var(--text-primary)] leading-relaxed">
             "{{ i18n.t(aiMethodology.quote) }}"
           </blockquote>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             @for (pillar of aiMethodology.pillars; track pillar.step) {
-              <div appSpotlightCard class="liquid-glass rounded-[6px] p-5 space-y-2">
-                <span class="font-mono text-xs font-semibold text-[var(--brand)]">// {{ pillar.step }}</span>
+              <div appSpotlightCard class="liquid-glass rounded-2xl p-5 space-y-2">
+                <span class="text-xs font-semibold text-[var(--text-muted)]">{{ pillar.step }}</span>
                 <h3 class="font-[var(--font-display)] text-base font-semibold text-[var(--text-primary)]">
                   {{ i18n.t(pillar.title) }}
                 </h3>

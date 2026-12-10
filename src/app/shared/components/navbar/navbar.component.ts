@@ -13,7 +13,7 @@ import { ThemeService } from '../../../core/services/theme.service';
     <header class="fixed top-3 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
       <nav
         aria-label="Primary"
-        class="pointer-events-auto liquid-glass max-w-6xl mx-auto rounded-[6px] px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-3"
+        class="pointer-events-auto liquid-glass max-w-6xl mx-auto rounded-full px-3.5 sm:px-5 py-2 flex items-center justify-between gap-3"
       >
         <!-- Brand -->
         <a
@@ -26,14 +26,11 @@ import { ThemeService } from '../../../core/services/theme.service';
             alt="SoftZoni SZ logo"
             width="34"
             height="34"
-            class="w-8 h-8 sm:w-9 sm:h-9 rounded-[4px] object-cover border border-[var(--border-strong)] group-hover:border-[var(--brand)] transition-colors"
+            class="w-8 h-8 rounded-full object-cover border border-[var(--border-strong)] group-hover:border-[var(--brand)] transition-colors"
           />
           <div class="leading-tight">
             <span class="block font-[var(--font-display)] text-sm sm:text-base font-semibold tracking-tight text-[var(--text-primary)]">
               Benjamin Polzoni
-            </span>
-            <span class="hidden sm:block font-mono text-[10px] text-[var(--text-muted)]">
-              Java · Spring · Angular · SoftZoni
             </span>
           </div>
         </a>
@@ -42,30 +39,30 @@ import { ThemeService } from '../../../core/services/theme.service';
         <div class="hidden md:flex items-center gap-1">
           <a
             routerLink="/"
-            routerLinkActive="bg-[var(--brand-soft)] text-[var(--brand)] font-semibold"
+            routerLinkActive="!text-[var(--text-primary)] font-semibold"
             [routerLinkActiveOptions]="{ exact: true }"
-            class="px-3 py-1.5 rounded-[4px] text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            class="px-3 py-1.5 rounded-full text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             {{ i18n.ui().nav.home }}
           </a>
           <a
             routerLink="/proyectos"
-            routerLinkActive="bg-[var(--brand-soft)] text-[var(--brand)] font-semibold"
-            class="px-3 py-1.5 rounded-[4px] text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            routerLinkActive="!text-[var(--text-primary)] font-semibold"
+            class="px-3 py-1.5 rounded-full text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             {{ i18n.ui().nav.projects }}
           </a>
           <a
             routerLink="/softzoni"
-            routerLinkActive="bg-[var(--brand-soft)] text-[var(--brand)] font-semibold"
-            class="px-3 py-1.5 rounded-[4px] text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            routerLinkActive="!text-[var(--text-primary)] font-semibold"
+            class="px-3 py-1.5 rounded-full text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             {{ i18n.ui().nav.softzoni }}
           </a>
           <a
             routerLink="/sobre-mi"
-            routerLinkActive="bg-[var(--brand-soft)] text-[var(--brand)] font-semibold"
-            class="px-3 py-1.5 rounded-[4px] text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            routerLinkActive="!text-[var(--text-primary)] font-semibold"
+            class="px-3 py-1.5 rounded-full text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
           >
             {{ i18n.ui().nav.about }}
           </a>
@@ -78,7 +75,7 @@ import { ThemeService } from '../../../core/services/theme.service';
             type="button"
             (click)="i18n.toggleLang()"
             [attr.aria-label]="i18n.lang() === 'es' ? 'Switch to English' : 'Cambiar a Español'"
-            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] text-xs font-mono font-semibold border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
           >
             <lucide-icon [img]="GlobeIcon" [size]="13" />
             <span>{{ i18n.lang().toUpperCase() }}</span>
@@ -89,7 +86,7 @@ import { ThemeService } from '../../../core/services/theme.service';
             type="button"
             (click)="theme.toggleTheme()"
             [attr.aria-label]="theme.isDark() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
-            class="inline-flex items-center justify-center w-8 h-8 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+            class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
           >
             <lucide-icon [img]="theme.isDark() ? SunIcon : MoonIcon" [size]="15" />
           </button>
@@ -98,7 +95,7 @@ import { ThemeService } from '../../../core/services/theme.service';
           <a
             [href]="cvHref()"
             [attr.download]="cvFileName()"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] text-xs font-mono font-semibold bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white transition-colors"
+            class="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white transition-colors"
           >
             <lucide-icon [img]="DownloadIcon" [size]="13" />
             <span>{{ i18n.ui().nav.downloadCv }}</span>
@@ -110,7 +107,7 @@ import { ThemeService } from '../../../core/services/theme.service';
             (click)="toggleMenu()"
             [attr.aria-expanded]="menuOpen()"
             [attr.aria-label]="i18n.ui().nav.menuLabel"
-            class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-primary)] cursor-pointer"
+            class="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-primary)] cursor-pointer"
           >
             <lucide-icon [img]="menuOpen() ? XIcon : MenuIcon" [size]="16" />
           </button>
@@ -120,38 +117,38 @@ import { ThemeService } from '../../../core/services/theme.service';
       <!-- Mobile Drawer -->
       @if (menuOpen()) {
         <div
-          class="pointer-events-auto liquid-glass md:hidden mt-2 max-w-6xl mx-auto rounded-[6px] p-4 flex flex-col gap-1.5"
+          class="pointer-events-auto liquid-glass md:hidden mt-2 max-w-6xl mx-auto rounded-2xl p-4 flex flex-col gap-1.5"
         >
           <a
             routerLink="/"
             (click)="closeMenu()"
-            routerLinkActive="bg-[var(--brand-soft)] text-[var(--brand)] font-semibold"
+            routerLinkActive="!text-[var(--text-primary)] font-semibold"
             [routerLinkActiveOptions]="{ exact: true }"
-            class="px-3.5 py-2.5 rounded-[4px] text-sm text-[var(--text-primary)]"
+            class="px-3.5 py-2.5 rounded-xl text-sm text-[var(--text-primary)]"
           >
             {{ i18n.ui().nav.home }}
           </a>
           <a
             routerLink="/proyectos"
             (click)="closeMenu()"
-            routerLinkActive="bg-[var(--brand-soft)] text-[var(--brand)] font-semibold"
-            class="px-3.5 py-2.5 rounded-[4px] text-sm text-[var(--text-primary)]"
+            routerLinkActive="!text-[var(--text-primary)] font-semibold"
+            class="px-3.5 py-2.5 rounded-xl text-sm text-[var(--text-primary)]"
           >
             {{ i18n.ui().nav.projects }}
           </a>
           <a
             routerLink="/softzoni"
             (click)="closeMenu()"
-            routerLinkActive="bg-[var(--brand-soft)] text-[var(--brand)] font-semibold"
-            class="px-3.5 py-2.5 rounded-[4px] text-sm text-[var(--text-primary)]"
+            routerLinkActive="!text-[var(--text-primary)] font-semibold"
+            class="px-3.5 py-2.5 rounded-xl text-sm text-[var(--text-primary)]"
           >
             {{ i18n.ui().nav.softzoni }}
           </a>
           <a
             routerLink="/sobre-mi"
             (click)="closeMenu()"
-            routerLinkActive="bg-[var(--brand-soft)] text-[var(--brand)] font-semibold"
-            class="px-3.5 py-2.5 rounded-[4px] text-sm text-[var(--text-primary)]"
+            routerLinkActive="!text-[var(--text-primary)] font-semibold"
+            class="px-3.5 py-2.5 rounded-xl text-sm text-[var(--text-primary)]"
           >
             {{ i18n.ui().nav.about }}
           </a>
@@ -160,7 +157,7 @@ import { ThemeService } from '../../../core/services/theme.service';
             [href]="cvHref()"
             [attr.download]="cvFileName()"
             (click)="closeMenu()"
-            class="mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[4px] text-xs font-mono font-semibold bg-[var(--brand)] text-white"
+            class="mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[var(--brand)] text-white"
           >
             <lucide-icon [img]="DownloadIcon" [size]="14" />
             <span>{{ i18n.ui().nav.downloadCv }} ({{ i18n.lang().toUpperCase() }})</span>
