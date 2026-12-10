@@ -28,6 +28,7 @@ export interface ExperienceItem {
   stack: string[];
   badge?: LocalizedText;
   isFeatured?: boolean;
+  presentationLinks?: { label: LocalizedText; url: string }[];
 }
 
 export interface EducationItem {
@@ -241,6 +242,16 @@ export const EXPERIENCES: ExperienceItem[] = [
       en: '130+ Students · Scrum at Scale',
     },
     isFeatured: true,
+    presentationLinks: [
+      {
+        label: { es: 'Presentación completa (42 min)', en: 'Full presentation (42 min)' },
+        url: 'https://www.youtube.com/watch?v=gnN83pAGz1g',
+      },
+      {
+        label: { es: 'Resumen y recorrido (3:40)', en: 'Overview & walkthrough (3:40)' },
+        url: 'https://www.youtube.com/watch?v=KdUW7zKKMUc',
+      },
+    ],
     summary: {
       es: 'Plataforma de aprendizaje gamificado construida por 130+ estudiantes organizados en equipos Scrum con CI en GitHub Actions y gestión en Taiga. Liderazgo técnico en el microservicio Roadmap y su editor visual de grafos.',
       en: 'Gamified learning platform built by 130+ students organized into Scrum teams with GitHub Actions CI and Taiga management. Technical leadership across the Roadmap microservice and its visual graph editor.',

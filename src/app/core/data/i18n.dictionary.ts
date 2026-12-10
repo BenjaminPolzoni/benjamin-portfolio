@@ -55,6 +55,9 @@ export interface UiDictionary {
     stackTitle: string;
     evidenceTitle: string;
     diagramTitle: string;
+    presentationTitle: string;
+    watchOnYoutube: string;
+    presentationBadge: string;
   };
   softzoni: {
     kicker: string;
@@ -169,6 +172,9 @@ export const UI_DICTIONARY: Record<Lang, UiDictionary> = {
       stackTitle: 'Stack utilizado',
       evidenceTitle: 'Evidencia pública relacionada',
       diagramTitle: 'Mapa visual de arquitectura',
+      presentationTitle: 'Videos de presentación de la plataforma',
+      watchOnYoutube: 'Ver en YouTube',
+      presentationBadge: 'Presentación en YouTube · 2 videos (UTN FRC)',
     },
     softzoni: {
       kicker: 'Marca y producto SaaS',
@@ -309,6 +315,9 @@ export const UI_DICTIONARY: Record<Lang, UiDictionary> = {
       stackTitle: 'Tech stack',
       evidenceTitle: 'Related public evidence',
       diagramTitle: 'Visual architecture map',
+      presentationTitle: 'Platform presentation videos',
+      watchOnYoutube: 'Watch on YouTube',
+      presentationBadge: 'YouTube Presentation · 2 videos (UTN FRC)',
     },
     softzoni: {
       kicker: 'Brand & SaaS product',

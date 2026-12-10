@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ExternalLink,
   Layers,
+  Play,
   ShieldCheck,
 } from 'lucide-angular';
 import { getProjectBySlug } from '../../core/data/projects.data';
@@ -70,17 +71,28 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                 </div>
               }
 
-              @if (item.repoUrl) {
-                <div class="pt-2">
-                  <a
-                    [href]="item.repoUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white transition-colors"
-                  >
-                    <span>{{ i18n.ui().projects.viewRepo }}</span>
-                    <lucide-icon [img]="ExternalLinkIcon" [size]="14" />
-                  </a>
+              @if (item.repoUrl || item.presentationVideos?.length) {
+                <div class="pt-2 flex flex-wrap gap-3">
+                  @if (item.repoUrl) {
+                    <a
+                      [href]="item.repoUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white transition-colors"
+                    >
+                      <span>{{ i18n.ui().projects.viewRepo }}</span>
+                      <lucide-icon [img]="ExternalLinkIcon" [size]="14" />
+                    </a>
+                  }
+                  @if (item.presentationVideos?.length) {
+                    <a
+                      href="#presentacion"
+                      class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-[var(--brand)] hover:bg-[var(--brand-hover)] text-white transition-colors"
+                    >
+                      <lucide-icon [img]="PlayIcon" [size]="14" />
+                      <span>{{ i18n.ui().projects.presentationTitle }}</span>
+                    </a>
+                  }
                 </div>
               }
             </header>
@@ -161,6 +173,65 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                     <p class="font-semibold text-[var(--text-primary)]">Angular 22 + Three.js</p>
                     <p class="text-[var(--text-secondary)]">Editor visual ~16k LoC · Multi-roadmap · Bioma 3D cyberpunk</p>
                   </div>
+                </div>
+              </div>
+            }
+
+            <!-- Presentation Videos -->
+            @if (item.presentationVideos?.length) {
+              <div id="presentacion" class="liquid-glass rounded-2xl p-6 space-y-4 scroll-mt-28">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 class="text-xs first-letter:uppercase text-[var(--brand)] font-semibold">
+                    {{ i18n.ui().projects.presentationTitle }}
+                  </h2>
+                  <span class="text-[11px] text-[var(--text-muted)]">
+                    YouTube · TUP-FRC-UTN
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  @for (video of item.presentationVideos!; track video.youtubeId) {
+                    <a
+                      [href]="video.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      appSpotlightCard
+                      class="group rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] overflow-hidden flex flex-col hover:border-[var(--brand)] transition-colors"
+                    >
+                      <div class="relative aspect-video bg-black/40 overflow-hidden">
+                        <img
+                          [src]="'https://i.ytimg.com/vi/' + video.youtubeId + '/hqdefault.jpg'"
+                          [alt]="i18n.t(video.title)"
+                          loading="lazy"
+                          class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-center justify-center">
+                          <span class="w-12 h-12 rounded-full bg-[var(--brand)] text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                            <lucide-icon [img]="PlayIcon" [size]="20" />
+                          </span>
+                        </div>
+                        <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-black/80 text-white">
+                          {{ video.duration }}
+                        </span>
+                      </div>
+
+                      <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div class="space-y-1.5">
+                          <h3 class="font-[var(--font-display)] text-base font-semibold text-[var(--text-primary)] group-hover:text-[var(--brand)] transition-colors">
+                            {{ i18n.t(video.title) }}
+                          </h3>
+                          <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+                            {{ i18n.t(video.description) }}
+                          </p>
+                        </div>
+
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand)]">
+                          <span>{{ i18n.ui().projects.watchOnYoutube }}</span>
+                          <lucide-icon [img]="ExternalLinkIcon" [size]="13" />
+                        </span>
+                      </div>
+                    </a>
+                  }
                 </div>
               </div>
             }
@@ -270,5 +341,6 @@ export class ProjectDetailComponent {
   readonly CheckCircle2Icon = CheckCircle2;
   readonly ExternalLinkIcon = ExternalLink;
   readonly LayersIcon = Layers;
+  readonly PlayIcon = Play;
   readonly ShieldCheckIcon = ShieldCheck;
 }

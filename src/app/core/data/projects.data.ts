@@ -12,6 +12,14 @@ export interface ProjectMetric {
   value: string;
 }
 
+export interface ProjectVideo {
+  title: LocalizedText;
+  description: LocalizedText;
+  duration: string;
+  youtubeId: string;
+  url: string;
+}
+
 export interface ProjectItem {
   slug: string;
   title: string;
@@ -25,6 +33,7 @@ export interface ProjectItem {
   featured?: boolean;
   repoUrl?: string;
   evidenceLinks?: { label: LocalizedText; url: string }[];
+  presentationVideos?: ProjectVideo[];
   demoBadge?: LocalizedText;
   clientBadge?: LocalizedText;
   clientUrl?: string;
@@ -150,6 +159,34 @@ export const PROJECTS: ProjectItem[] = [
       { label: { es: 'Cerebro técnico (tpi-g10-cerebro)', en: 'Technical Brain (tpi-g10-cerebro)' }, url: 'https://github.com/BenjaminPolzoni/tpi-g10-cerebro' },
       { label: { es: 'taiga-mcp', en: 'taiga-mcp' }, url: 'https://github.com/BenjaminPolzoni/taiga-mcp' },
       { label: { es: 'tpi-roadmap-mocks', en: 'tpi-roadmap-mocks' }, url: 'https://github.com/BenjaminPolzoni/tpi-roadmap-mocks' },
+    ],
+    presentationVideos: [
+      {
+        title: {
+          es: 'Presentación completa de AulaQuest',
+          en: 'AulaQuest Full Presentation',
+        },
+        description: {
+          es: 'Presentación oficial de la plataforma educativa gamificada desarrollada en la Tecnicatura Universitaria en Programación (UTN FRC).',
+          en: 'Official presentation of the gamified learning platform developed in the University Technician Degree in Programming (UTN FRC).',
+        },
+        duration: '41:57',
+        youtubeId: 'gnN83pAGz1g',
+        url: 'https://www.youtube.com/watch?v=gnN83pAGz1g',
+      },
+      {
+        title: {
+          es: 'Resumen y recorrido de la plataforma',
+          en: 'Platform Overview & Walkthrough',
+        },
+        description: {
+          es: 'Recorrido breve por la plataforma, mecánicas de gamificación, desafíos, experiencia (XP), rankings y módulos principales.',
+          en: 'Short walkthrough of the platform, gamification mechanics, coding challenges, XP progression, leaderboards, and core modules.',
+        },
+        duration: '3:40',
+        youtubeId: 'KdUW7zKKMUc',
+        url: 'https://www.youtube.com/watch?v=KdUW7zKKMUc',
+      },
     ],
     summary: {
       es: 'Microservicio Roadmap y editor visual de grafos dentro de una plataforma gamificada de múltiples equipos Scrum con integración por Kafka, Transactional Outbox, Neo4j y PostgreSQL.',

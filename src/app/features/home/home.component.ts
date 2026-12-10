@@ -14,6 +14,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Download,
+  Play,
 } from 'lucide-angular';
 import {
   AI_METHODOLOGY,
@@ -245,13 +246,29 @@ import { SpotlightCardDirective } from '../../shared/directives/spotlight-card.d
                     {{ exp.stack.slice(0, 5).join(' · ') }}
                   </p>
 
-                  <a
-                    [routerLink]="['/proyectos', exp.slug]"
-                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--brand)] hover:underline"
-                  >
-                    <span>{{ i18n.ui().home.viewCaseStudy }}</span>
-                    <lucide-icon [img]="ArrowRightIcon" [size]="16" />
-                  </a>
+                  <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5">
+                    <a
+                      [routerLink]="['/proyectos', exp.slug]"
+                      class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--brand)] hover:underline"
+                    >
+                      <span>{{ i18n.ui().home.viewCaseStudy }}</span>
+                      <lucide-icon [img]="ArrowRightIcon" [size]="16" />
+                    </a>
+
+                    @if (exp.presentationLinks?.length) {
+                      @for (vid of exp.presentationLinks!; track vid.url) {
+                        <a
+                          [href]="vid.url"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--text-primary)] hover:border-[var(--brand)] hover:text-[var(--brand)] transition-colors"
+                        >
+                          <lucide-icon [img]="PlayIcon" [size]="12" class="text-[var(--brand)]" />
+                          <span>{{ i18n.t(vid.label) }}</span>
+                        </a>
+                      }
+                    }
+                  </div>
                 </div>
               </article>
             </div>
@@ -356,6 +373,7 @@ export class HomeComponent implements OnInit {
   readonly ArrowRightIcon = ArrowRight;
   readonly ArrowUpRightIcon = ArrowUpRight;
   readonly DownloadIcon = Download;
+  readonly PlayIcon = Play;
 
   readonly cvHref = computed(() =>
     this.i18n.lang() === 'es' ? this.identity.links.cvEs : this.identity.links.cvEn
